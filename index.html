@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Prompt Library</title></head>
+<body>
+<h2>Prompt Library</h2>
+<div id="list"></div>
+<script>
+fetch('/api/prompts/').then(r=>r.json()).then(data=>{
+ document.getElementById('list').innerHTML =
+ data.map(p=>`<div><a href="/detail.html?id=${p.id}">${p.title}</a> (${p.complexity})</div>`).join('')
+})
+</script>
+</body>
+</html>
